@@ -1,0 +1,24 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Browse from "./pages/Browse";
+import CityDetails from "./pages/CityDetails";
+import SuccessBooking from "./pages/SuccessBooking";
+import CheckBooking from "./pages/CheckBooking";
+import OfficeDetails from "./pages/OfficeDetails";
+import BookOffice from "./pages/BookOffice";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Browse />} />
+        <Route path="/office/:slug" element={<OfficeDetails />} />
+        <Route path="/office/:slug/book" element={<BookOffice />} />
+        <Route path="/city/:slug" element={<CityDetails />} />
+        <Route path="/success-booking" element={<SuccessBooking />} />
+        <Route path="/check-booking" element={<CheckBooking />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
